@@ -44,21 +44,17 @@ void gerarpopulacao(float populacao[LINHAS][COLUNAS]){
 
 void calcularfitness(float populacao[LINHAS][COLUNAS], float pontos[][COLUNAS], float fitness[LINHAS], config *cfg){
 
-    printf("n=%d m=%d g=%d\n", cfg->n, cfg->m, cfg->g);
 
     for(i = 0;i<LINHAS;i++){
         float a = populacao[i][0];
         float b = populacao[i][1];
         somatoria=0.0;
         somaux =0.0;
-                printf("individuo %d: a=%.2f b=%.2f\n", i, a, b);
-
 
         for(j = 0; j<cfg->n;j++){
             float x = pontos[j][0];
             float y = pontos[j][1];
             if(i == 0 && j < 3)
-                printf("  ponto %d: x=%.2f y=%.2f\n", j, x, y);
             somaux = (a*x+b);
             somaux = y-somaux;
             somaux = fabsf(somaux);
@@ -67,8 +63,6 @@ void calcularfitness(float populacao[LINHAS][COLUNAS], float pontos[][COLUNAS], 
         }
         ErroMedio = (somatoria/ cfg->n );
         fitness[i] = 10.0f /(1 + sqrtf(ErroMedio));
-                printf("  somatoria=%.2f ErroMedio=%.2f fitness=%.4f\n", somatoria, ErroMedio, fitness[i]);
-
     }
 
     FILE *output = fopen("config/output.dat","w");
